@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glorious Twins - Professional Plumbing Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-wrench text-blue-600 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-blue-600">Glorious Twins</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">About Us</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Contact Us</a>
+                    <a href="book.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Book</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 text-blue-600">
+                        <i class="fas fa-phone-alt"></i>
+                        <span class="font-semibold">+234 818 216 4478 </span>
+                    </div>
+                    <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="hidden md:hidden pb-4" id="mobile-menu">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Home</a>
+                <a href="services.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Services</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">About Us</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Contact Us</a>
+                <a href="book.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Book</a>
+                <div class="flex items-center space-x-2 text-blue-600 pt-2">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="font-semibold">+234 818 216 4478</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title & Breadcrumb -->
+    <section class="bg-blue-600 text-white py-12">
+        <div class="container mx-auto px-4">
+            <nav class="flex mb-4 text-sm">
+                <a href="index.html" class="hover:text-blue-200 transition duration-300">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-blue-200">Services</span>
+            </nav>
+            <h1 class="text-3xl md:text-4xl font-bold">Our Professional Plumbing Services</h1>
+            <p class="mt-4 text-lg max-w-3xl">From routine maintenance to emergency repairs, Glorious Twins offers comprehensive plumbing solutions for both residential and commercial properties.</p>
+        </div>
+    </section>
+
+    <!-- Services Content -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <!-- Service 1: Text/Image Layout -->
+            <div class="mb-16 animate-fadeInUp">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-10">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-800">Pipe Installation</h2>
+                        <p class="text-gray-600 mb-4">Whether you're building a new property or renovating an existing one, proper pipe installation is crucial for the longevity and efficiency of your plumbing system. At Glorious Twins, we specialize in professional pipe installation services for both residential and commercial properties.</p>
+                        <p class="text-gray-600 mb-4">Our experienced technicians use high-quality materials and follow industry best practices to ensure your pipes are installed correctly the first time. We work with all types of piping systems including copper, PEX, PVC, and more.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-6">
+                            <li>New construction pipe installation</li>
+                            <li>Repiping for older properties</li>
+                            <li>Specialty pipe systems</li>
+                            <li>Water line installation</li>
+                        </ul>
+                        <a href="contact.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">Get a Quote</a>
+                    </div>
+                    <div class="md:w-1/2 overflow-hidden rounded-lg shadow-lg">
+                        <img src="https://i.pinimg.com/736x/6d/66/af/6d66af4d10a9a7d19d1df880b0ce3b23.jpg" alt="Pipe Installation" class="w-full h-full object-cover service-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: Image/Text Layout -->
+            <div class="mb-16 animate-fadeInUp">
+                <div class="flex flex-col md:flex-row-reverse items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pl-10">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-800">General Repairs</h2>
+                        <p class="text-gray-600 mb-4">From leaky faucets to broken water heaters, our team of skilled plumbers can handle all types of plumbing repairs. We understand that plumbing issues can be disruptive, which is why we respond quickly and work efficiently to get your system back in working order.</p>
+                        <p class="text-gray-600 mb-4">Our repair services cover everything from minor fixes to major overhauls. We arrive fully equipped with the tools and parts needed to complete most repairs on the spot, minimizing downtime and inconvenience.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-6">
+                            <li>Faucet and fixture repairs</li>
+                            <li>Toilet repairs and replacement</li>
+                            <li>Water heater repairs</li>
+                            <li>Garbage disposal repairs</li>
+                        </ul>
+                        <a href="contact.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">Schedule a Repair</a>
+                    </div>
+                    <div class="md:w-1/2 overflow-hidden rounded-lg shadow-lg">
+                        <img src="https://i.pinimg.com/1200x/79/61/8e/79618ed27fa922113226ed225bf1342b.jpg" alt="Plumbing Repair" class="w-full h-full object-cover service-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Text/Video Layout -->
+            <div class="mb-16 animate-fadeInUp">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-10">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-800">Leak Detection</h2>
+                        <p class="text-gray-600 mb-4">Undetected leaks can cause significant damage to your property and lead to high water bills. Our advanced leak detection services help identify and resolve leaks before they become major problems.</p>
+                        <p class="text-gray-600 mb-4">Using state-of-the-art equipment, our technicians can pinpoint the exact location of leaks without causing unnecessary damage to your property. We specialize in detecting hidden leaks in walls, under floors, and underground.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-6">
+                            <li>Electronic leak detection</li>
+                            <li>Thermal imaging</li>
+                            <li>Acoustic leak detection</li>
+                            <li>Slab leak detection</li>
+                        </ul>
+                        <a href="contact.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">Request Inspection</a>
+                    </div>
+                    <div class="md:w-1/2 overflow-hidden rounded-lg shadow-lg">
+                        <div class="relative" style="padding-bottom: 56.25%;">
+                            <iframe class="absolute top-0 left-0 w-full h-full rounded-lg" src="https://www.youtube.com/embed/nrbq_t0chB0?si=W7T9Nf_6VYDO4TzB&amp;start=300" title="Leak Detection Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 4: Image/Text Layout -->
+            <div class="mb-16 animate-fadeInUp">
+                <div class="flex flex-col md:flex-row-reverse items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pl-10">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-800">Blockage Removal</h2>
+                        <p class="text-gray-600 mb-4">Clogged drains and pipes can disrupt your daily routine and potentially lead to more serious plumbing issues. Our blockage removal services are designed to quickly and effectively clear any obstructions in your plumbing system.</p>
+                        <p class="text-gray-600 mb-4">We use a variety of techniques and equipment to remove blockages, from simple snaking to hydro jetting for more stubborn clogs. Our team can handle blockages in sinks, toilets, showers, and main sewer lines.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-6">
+                            <li>Drain cleaning</li>
+                            <li>Sewer line clearing</li>
+                            <li>Hydro jetting</li>
+                            <li>Preventative maintenance</li>
+                        </ul>
+                        <a href="contact.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">Clear Blockage Now</a>
+                    </div>
+                    <div class="md:w-1/2 overflow-hidden rounded-lg shadow-lg">
+                        <img src="https://i.pinimg.com/736x/7e/b4/92/7eb4923f6804d10d5958024f65c16499.jpg" alt="Drain Clearing" class="w-full h-full object-cover service-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 5: Text/Image Layout -->
+            <div class="mb-16 animate-fadeInUp">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-10">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-800">Residential Plumbing</h2>
+                        <p class="text-gray-600 mb-4">Your home's plumbing system is essential to your daily life. Our residential plumbing services cover everything from installation and repair to maintenance and upgrades. We understand the unique needs of homeowners and provide solutions that are both effective and budget-friendly.</p>
+                        <p class="text-gray-600 mb-4">Whether you're dealing with a minor issue or planning a major renovation, our team has the expertise to handle all your residential plumbing needs with minimal disruption to your daily routine.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-6">
+                            <li>Bathroom plumbing</li>
+                            <li>Kitchen plumbing</li>
+                            <li>Water line services</li>
+                            <li>Home repiping</li>
+                        </ul>
+                        <a href="contact.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">Schedule Service</a>
+                    </div>
+                    <div class="md:w-1/2 overflow-hidden rounded-lg shadow-lg">
+                        <img src="https://i.pinimg.com/736x/9a/01/33/9a01336a2bfeddb806a06cf2691b9ae2.jpg" alt="Residential Plumbing" class="w-full h-full object-cover service-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 6: Image/Text Layout -->
+            <div class="mb-16 animate-fadeInUp">
+                <div class="flex flex-col md:flex-row-reverse items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pl-10">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-800">Commercial Plumbing</h2>
+                        <p class="text-gray-600 mb-4">Commercial plumbing systems are more complex and demanding than residential ones. At Glorious Twins, we offer specialized commercial plumbing services designed to meet the unique needs of businesses, offices, restaurants, and other commercial properties.</p>
+                        <p class="text-gray-600 mb-4">Our team understands the importance of minimizing downtime for your business. We work efficiently to resolve plumbing issues and offer preventative maintenance plans to keep your system running smoothly.</p>
+                        <ul class="list-disc list-inside text-gray-600 mb-6">
+                            <li>Commercial pipe installation</li>
+                            <li>Backflow prevention</li>
+                            <li>Grease trap services</li>
+                            <li>Commercial water heaters</li>
+                        </ul>
+                        <a href="contact.html" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">Get Commercial Quote</a>
+                    </div>
+                    <div class="md:w-1/2 overflow-hidden rounded-lg shadow-lg">
+                        <img src="https://i.pinimg.com/736x/6d/66/af/6d66af4d10a9a7d19d1df880b0ce3b23.jpg" alt="Commercial Plumbing" class="w-full h-full object-cover service-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Need Plumbing Services? Contact Us Today!</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Our team of professional plumbers is ready to help with all your plumbing needs. Call us now or fill out our contact form for a free quote.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="tel:+15551234567" class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition duration-300 inline-block">
+                    <i class="fas fa-phone-alt mr-2"></i>Call Now
+                </a>
+                <a href="contact.html" class="border-2 border-white text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-blue-600 transition duration-300 inline-block">
+                    <i class="fas fa-envelope mr-2"></i>Contact Form
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-wrench text-blue-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold">Glorious Twins</h3>
+                    </div>
+                    <p class="text-gray-400">Professional plumbing services for residential and commercial properties.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Pipe Installation</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">General Repairs</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Leak Detection</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Blockage Removal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span class="text-gray-400">17, kamiyo street, Aiyegbami sagamu, ogun state</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone-alt text-blue-400"></i>
+                            <span class="text-gray-400">+234 818 216 4478</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span class="text-gray-400">info@glorioustwins.com</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Glorious Twins Plumbing Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

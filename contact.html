@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glorious Twins - Professional Plumbing Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-wrench text-blue-600 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-blue-600">Glorious Twins</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">About Us</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Contact Us</a>
+                    <a href="book.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Book</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 text-blue-600">
+                        <i class="fas fa-phone-alt"></i>
+                        <span class="font-semibold">+234 818 216 4478 </span>
+                    </div>
+                    <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="hidden md:hidden pb-4" id="mobile-menu">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Home</a>
+                <a href="services.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Services</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">About Us</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Contact Us</a>
+                <a href="book.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Book</a>
+                <div class="flex items-center space-x-2 text-blue-600 pt-2">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="font-semibold">+234 818 216 4478</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title & Breadcrumb -->
+    <section class="bg-blue-600 text-white py-12">
+        <div class="container mx-auto px-4">
+            <nav class="flex mb-4 text-sm">
+                <a href="index.html" class="hover:text-blue-200 transition duration-300">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-blue-200">Contact Us</span>
+            </nav>
+            <h1 class="text-3xl md:text-4xl font-bold">Get in Touch With Us</h1>
+            <p class="mt-4 text-lg max-w-3xl">Have a plumbing issue or need a quote? Contact Glorious Twins today. Our team is ready to assist you with all your plumbing needs.</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="animate-fadeInUp">
+                    <h2 class="text-3xl font-bold mb-6 text-blue-800">Send Us a Message</h2>
+                    <p class="text-gray-600 mb-8">Fill out the form below and we'll get back to you as soon as possible. All messages will be sent directly to abioduntoheeb386@gmail.com.</p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="+234 123 456 7890">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-gray-700 font-medium mb-2">Service Needed</label>
+                                <select id="service" name="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none">
+                                    <option value="">Select a Service</option>
+                                    <option value="pipe-installation">Pipe Installation</option>
+                                    <option value="general-repairs">General Repairs</option>
+                                    <option value="leak-detection">Leak Detection</option>
+                                    <option value="blockage-removal">Blockage Removal</option>
+                                    <option value="residential-plumbing">Residential Plumbing</option>
+                                    <option value="commercial-plumbing">Commercial Plumbing</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Please describe your plumbing issue or the service you need..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="form-message" class="mt-4 p-4 rounded-lg hidden"></div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <h2 class="text-3xl font-bold mb-6 text-blue-800">Contact Information</h2>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Address</h3>
+                                <p class="text-gray-600">17, kamiyo street, Aiyegbami sagamu, ogun state</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-phone-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Phone</h3>
+                                <p class="text-gray-600">+234 818 216 4478</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Email</h3>
+                                <p class="text-gray-600">abioduntoheeb386@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="bg-gray-50 p-6 rounded-lg mb-8">
+                        <h3 class="font-bold text-lg mb-4 text-blue-800">Business Hours</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Monday - Friday:</span>
+                                <span class="font-medium">8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Saturday:</span>
+                                <span class="font-medium">9:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Sunday:</span>
+                                <span class="font-medium">Closed</span>
+                            </div>
+                            <div class="flex justify-between pt-2 border-t">
+                                <span class="text-gray-600">Emergency Service:</span>
+                                <span class="font-medium text-red-600">24/7 Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Emergency Contact -->
+                    <div class="bg-red-50 border border-red-200 p-6 rounded-lg mb-8">
+                        <h3 class="font-bold text-lg mb-2 text-red-800">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>Emergency Plumbing Services
+                        </h3>
+                        <p class="text-gray-600 mb-3">For urgent plumbing emergencies, call our emergency hotline:</p>
+                        <a href="tel:+2348182164478" class="text-2xl font-bold text-red-600 hover:text-red-700 transition duration-300">
+                            +234 818 216 4478
+                        </a>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-4 text-blue-800">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-blue-400 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-500 transition duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-pink-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-700 transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-blue-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-800 transition duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-800">Find Us on the Map</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.4158736176473!2d3.6849!3d6.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTAnNDguMSJTIDDDsM0xJzA1LjYiRQ!5e0!3m2!1sen!2sng!4v1234567890"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="w-full h-full">
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Directions to Our Office</h3>
+                        <p class="text-gray-600 mb-4">Our office is conveniently located in Aiyegbami, Sagamu. We're easily accessible from major roads in the area.</p>
+                        <a href="https://maps.google.com/?q=17+kamiyo+street+Aiyegbami+sagamu+ogun+state" target="_blank" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 inline-block">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-800">Frequently Asked Questions</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">Do you offer emergency plumbing services?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">Yes, we offer 24/7 emergency plumbing services. For urgent issues, call our emergency hotline at +234 818 216 4478, and our team will respond promptly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">How quickly can you respond to a service call?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">We strive to respond to all service calls as quickly as possible. For emergency situations, we aim to arrive within 1-2 hours. For non-emergency services, we typically schedule appointments within 24-48 hours.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">Do you provide free estimates?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">Yes, we provide free, no-obligation estimates for all our plumbing services. Contact us to schedule an assessment, and we'll provide you with a detailed quote.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">Are your plumbers licensed and insured?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">Absolutely. All our plumbers are fully licensed, trained, and insured. We maintain the highest standards of professionalism and quality in all our work.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-wrench text-blue-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold">Glorious Twins</h3>
+                    </div>
+                    <p class="text-gray-400">Professional plumbing services for residential and commercial properties.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="book.html" class="text-gray-400 hover:text-white transition duration-300">Book Now</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Pipe Installation</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">General Repairs</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Leak Detection</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Blockage Removal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span class="text-gray-400">17, kamiyo street, Aiyegbami sagamu, ogun state</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone-alt text-blue-400"></i>
+                            <span class="text-gray-400">+234 818 216 4478</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span class="text-gray-400">abioduntoheeb386@gmail.com</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Glorious Twins Plumbing Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // FAQ toggle function
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+        
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('form-message');
+            const formData = new FormData(this);
+            
+            // Get form values
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const service = formData.get('service');
+            const message = formData.get('message');
+            
+            // Create contact data object
+            const contactData = {
+                id: generateId(),
+                name: name,
+                email: email,
+                phone: phone,
+                service: service,
+                message: message,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Simulate form submission
+            formMessage.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
+            formMessage.classList.add('bg-blue-100', 'text-blue-700');
+            formMessage.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending your message to abioduntoheeb386@gmail.com...';
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Store contact data in localStorage
+                let contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+                contacts.push(contactData);
+                localStorage.setItem('plumbingContacts', JSON.stringify(contacts));
+                
+                formMessage.classList.remove('bg-blue-100', 'text-blue-700');
+                formMessage.classList.add('bg-green-100', 'text-green-700');
+                formMessage.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Thank you for your message! Your inquiry has been sent to abioduntoheeb386@gmail.com. We will get back to you soon.';
+                
+                // Reset form
+                this.reset();
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+        
+        // Generate unique ID
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+    </script>
+    
+</body>
+</html>

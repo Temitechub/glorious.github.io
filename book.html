@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glorious Twins - Professional Plumbing Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-wrench text-blue-600 text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-blue-600">Glorious Twins</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Home</a>
+                    <a href="services.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Services</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">About Us</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Contact Us</a>
+                    <a href="book.html" class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Book</a>
+                    
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 text-blue-600">
+                        <i class="fas fa-phone-alt"></i>
+                        <span class="font-semibold">+234 818 216 4478 </span>
+                    </div>
+                    <a href="admin.html" class="text-gray-400 hover:text-white transition duration-300">
+    <i class="fas fa-lock text-xl"></i> Admin
+</a>
+                    <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="hidden md:hidden pb-4" id="mobile-menu">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Home</a>
+                <a href="services.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Services</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">About Us</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Contact Us</a>
+                <a href="book.html" class="block py-2 text-gray-700 hover:text-blue-600 transition duration-300">Book</a>
+                <div class="flex items-center space-x-2 text-blue-600 pt-2">
+                    <i class="fas fa-phone-alt"></i>
+                    <span class="font-semibold">+234 818 216 4478</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title & Breadcrumb -->
+    <section class="bg-blue-600 text-white py-12">
+        <div class="container mx-auto px-4">
+            <nav class="flex mb-4 text-sm">
+                <a href="index.html" class="hover:text-blue-200 transition duration-300">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-blue-200">Book Service</span>
+            </nav>
+            <h1 class="text-3xl md:text-4xl font-bold">Book Our Plumbing Services</h1>
+            <p class="mt-4 text-lg max-w-3xl">Schedule an appointment with our professional plumbers. Fill out the form below to book your service at a convenient time.</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-8 animate-fadeInUp">
+                    <form id="booking-form">
+                        <!-- Progress Indicator -->
+                        <div class="mb-8">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div id="step1-indicator" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                                    <span class="ml-2 font-medium">Service Selection</span>
+                                </div>
+                                <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+                                <div class="flex items-center">
+                                    <div id="step2-indicator" class="w-10 h-10 bg-gray-300 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                                    <span class="ml-2 font-medium">Schedule</span>
+                                </div>
+                                <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+                                <div class="flex items-center">
+                                    <div id="step3-indicator" class="w-10 h-10 bg-gray-300 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                                    <span class="ml-2 font-medium">Details</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 1: Service Selection -->
+                        <div id="step1" class="step-content">
+                            <h2 class="text-2xl font-bold mb-6 text-blue-800">Select a Service</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                                <div class="service-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer" data-service="pipe-installation">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-faucet text-blue-600 text-xl mr-3"></i>
+                                        <h3 class="font-bold">Pipe Installation</h3>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Professional installation of pipes for residential and commercial properties.</p>
+                                </div>
+                                
+                                <div class="service-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer" data-service="general-repairs">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-tools text-blue-600 text-xl mr-3"></i>
+                                        <h3 class="font-bold">General Repairs</h3>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Quick and efficient repairs for all types of plumbing issues.</p>
+                                </div>
+                                
+                                <div class="service-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer" data-service="leak-detection">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-tint text-blue-600 text-xl mr-3"></i>
+                                        <h3 class="font-bold">Leak Detection</h3>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Advanced technology to detect and fix leaks before they cause major damage.</p>
+                                </div>
+                                
+                                <div class="service-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer" data-service="blockage-removal">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-ban text-blue-600 text-xl mr-3"></i>
+                                        <h3 class="font-bold">Blockage Removal</h3>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Effective solutions for clearing blockages in drains, pipes, and sewer lines.</p>
+                                </div>
+                                
+                                <div class="service-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer" data-service="residential-plumbing">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-home text-blue-600 text-xl mr-3"></i>
+                                        <h3 class="font-bold">Residential Plumbing</h3>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Comprehensive plumbing services for homeowners.</p>
+                                </div>
+                                
+                                <div class="service-option border-2 border-gray-200 rounded-lg p-4 cursor-pointer" data-service="commercial-plumbing">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-building text-blue-600 text-xl mr-3"></i>
+                                        <h3 class="font-bold">Commercial Plumbing</h3>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Specialized plumbing solutions for businesses and commercial properties.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button type="button" id="next-to-step2" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 disabled:bg-gray-300 disabled:cursor-not-allowed" disabled>
+                                    Next <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Schedule -->
+                        <div id="step2" class="step-content hidden">
+                            <h2 class="text-2xl font-bold mb-6 text-blue-800">Select a Date & Time</h2>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Select Date</label>
+                                <input type="date" id="booking-date" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" min="">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Select Time Slot</label>
+                                <div class="grid grid-cols-3 md:grid-cols-4 gap-3">
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="09:00">9:00 AM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="10:00">10:00 AM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="11:00">11:00 AM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="12:00">12:00 PM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="13:00">1:00 PM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="14:00">2:00 PM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="15:00">3:00 PM</div>
+                                    <div class="time-slot border-2 border-gray-200 rounded-lg p-3 text-center cursor-pointer" data-time="16:00">4:00 PM</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Is this an emergency?</label>
+                                <div class="flex items-center space-x-4">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="emergency" value="yes" class="mr-2">
+                                        <span>Yes, this is an emergency</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="emergency" value="no" checked class="mr-2">
+                                        <span>No, this is not an emergency</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <button type="button" id="back-to-step1" class="border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition duration-300">
+                                    <i class="fas fa-arrow-left mr-2"></i> Back
+                                </button>
+                                <button type="button" id="next-to-step3" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300 disabled:bg-gray-300 disabled:cursor-not-allowed" disabled>
+                                    Next <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Contact Details -->
+                        <div id="step3" class="step-content hidden">
+                            <h2 class="text-2xl font-bold mb-6 text-blue-800">Your Contact Information</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="first-name" class="block text-gray-700 font-medium mb-2">First Name</label>
+                                    <input type="text" id="first-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="John">
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-gray-700 font-medium mb-2">Last Name</label>
+                                    <input type="text" id="last-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Doe">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                                    <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="john@example.com">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                    <input type="tel" id="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="+234 123 456 7890">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="address" class="block text-gray-700 font-medium mb-2">Service Address</label>
+                                <input type="text" id="address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="17, kamiyo street, Aiyegbami sagamu, ogun state">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="description" class="block text-gray-700 font-medium mb-2">Describe Your Issue</label>
+                                <textarea id="description" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus outline-none" placeholder="Please provide details about the plumbing issue you're experiencing..."></textarea>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="terms" required class="mr-2">
+                                    <span>I agree to the <a href="#" class="text-blue-600 hover:underline">terms and conditions</a> and <a href="#" class="text-blue-600 hover:underline">privacy policy</a></span>
+                                </label>
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <button type="button" id="back-to-step2" class="border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-full font-bold hover:bg-gray-100 transition duration-300">
+                                    <i class="fas fa-arrow-left mr-2"></i> Back
+                                </button>
+                                <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-700 transition duration-300">
+                                    <i class="fas fa-check mr-2"></i> Book Service
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div id="booking-message" class="mt-4 p-4 rounded-lg hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Information -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-800">Booking Information</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center animate-fadeInUp">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-clock text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Response Time</h3>
+                    <p class="text-gray-600">We respond to all booking requests within 2 hours during business hours. For emergency services, we aim to arrive within 1 hour.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center animate-fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-calendar-check text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Availability</h3>
+                    <p class="text-gray-600">We're available Monday-Saturday from 8 AM to 6 PM. Emergency services are available 24/7.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-credit-card text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Payment</h3>
+                    <p class="text-gray-600">We accept cash, bank transfers, and mobile payments. Payment is due upon completion of service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-800">Frequently Asked Questions</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">How far in advance should I book a service?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">For non-emergency services, we recommend booking at least 2-3 days in advance to ensure your preferred time slot is available. However, we can often accommodate same-day appointments depending on our schedule.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">Do I need to be present during the service?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">Yes, we require someone to be present at the beginning of the service to discuss the issue and provide access to the necessary areas. You don't need to stay for the entire duration, but should be available for questions and payment upon completion.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                            <span class="font-semibold text-lg">What if I need to cancel or reschedule?</span>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-4">
+                            <p class="text-gray-600">We understand that plans change. Please provide at least 24 hours notice if you need to cancel or reschedule your appointment. There's no cancellation fee for changes made with advance notice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-wrench text-blue-400 text-2xl"></i>
+                        <h3 class="text-xl font-bold">Glorious Twins</h3>
+                    </div>
+                    <p class="text-gray-400">Professional plumbing services for residential and commercial properties.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="book.html" class="text-gray-400 hover:text-white transition duration-300">Book Now</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Pipe Installation</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">General Repairs</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Leak Detection</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition duration-300">Blockage Removal</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            <span class="text-gray-400">17, kamiyo street, Aiyegbami sagamu, ogun state</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone-alt text-blue-400"></i>
+                            <span class="text-gray-400">+234 818 216 4478</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span class="text-gray-400">info@glorioustwins.com</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Glorious Twins Plumbing Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // FAQ toggle function
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+        
+        // Set minimum date for booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('booking-date').setAttribute('min', today);
+        
+        // Multi-step form handling
+        let selectedService = '';
+        let selectedDate = '';
+        let selectedTime = '';
+        
+        // Service selection
+        document.querySelectorAll('.service-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.service-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                selectedService = this.getAttribute('data-service');
+                document.getElementById('next-to-step2').disabled = false;
+            });
+        });
+        
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot').forEach(s => {
+                    s.classList.remove('selected');
+                });
+                this.classList.add('selected');
+                selectedTime = this.getAttribute('data-time');
+                checkStep2Completion();
+            });
+        });
+        
+        // Date selection
+        document.getElementById('booking-date').addEventListener('change', function() {
+            selectedDate = this.value;
+            checkStep2Completion();
+        });
+        
+        // Check if step 2 is complete
+        function checkStep2Completion() {
+            if (selectedDate && selectedTime) {
+                document.getElementById('next-to-step3').disabled = false;
+            } else {
+                document.getElementById('next-to-step3').disabled = true;
+            }
+        }
+        
+        // Navigation between steps
+        document.getElementById('next-to-step2').addEventListener('click', function() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            document.getElementById('step1-indicator').classList.remove('bg-blue-600');
+            document.getElementById('step1-indicator').classList.add('bg-green-600');
+            document.getElementById('step2-indicator').classList.remove('bg-gray-300');
+            document.getElementById('step2-indicator').classList.add('bg-blue-600');
+        });
+        
+        document.getElementById('back-to-step1').addEventListener('click', function() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('step1-indicator').classList.remove('bg-green-600');
+            document.getElementById('step1-indicator').classList.add('bg-blue-600');
+            document.getElementById('step2-indicator').classList.remove('bg-blue-600');
+            document.getElementById('step2-indicator').classList.add('bg-gray-300');
+        });
+        
+        document.getElementById('next-to-step3').addEventListener('click', function() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            document.getElementById('step2-indicator').classList.remove('bg-blue-600');
+            document.getElementById('step2-indicator').classList.add('bg-green-600');
+            document.getElementById('step3-indicator').classList.remove('bg-gray-300');
+            document.getElementById('step3-indicator').classList.add('bg-blue-600');
+        });
+        
+        document.getElementById('back-to-step2').addEventListener('click', function() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            document.getElementById('step2-indicator').classList.remove('bg-green-600');
+            document.getElementById('step2-indicator').classList.add('bg-blue-600');
+            document.getElementById('step3-indicator').classList.remove('bg-blue-600');
+            document.getElementById('step3-indicator').classList.add('bg-gray-300');
+        });
+        
+        // Form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const bookingMessage = document.getElementById('booking-message');
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const description = document.getElementById('description').value;
+            const emergency = document.querySelector('input[name="emergency"]:checked').value;
+            
+            // Simulate form submission
+            bookingMessage.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
+            bookingMessage.classList.add('bg-blue-100', 'text-blue-700');
+            bookingMessage.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing your booking request...';
+            
+            // Simulate API call
+            setTimeout(() => {
+                bookingMessage.classList.remove('bg-blue-100', 'text-blue-700');
+                bookingMessage.classList.add('bg-green-100', 'text-green-700');
+                bookingMessage.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Thank you for booking with Glorious Twins! Your service request has been sent to abioduntoheeb386@gmail.com. We will contact you shortly to confirm your appointment.';
+                
+                // Store booking data in localStorage for admin view
+                const bookingData = {
+                    service: selectedService,
+                    date: selectedDate,
+                    time: selectedTime,
+                    emergency: emergency,
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    phone: phone,
+                    address: address,
+                    description: description,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Get existing bookings or create new array
+                let bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+                bookings.push(bookingData);
+                localStorage.setItem('plumbingBookings', JSON.stringify(bookings));
+                
+                // Reset form
+                this.reset();
+                
+                // Reset to step 1
+                document.getElementById('step3').classList.add('hidden');
+                document.getElementById('step1').classList.remove('hidden');
+                document.getElementById('step3-indicator').classList.remove('bg-blue-600');
+                document.getElementById('step3-indicator').classList.add('bg-gray-300');
+                document.getElementById('step1-indicator').classList.remove('bg-green-600');
+                document.getElementById('step1-indicator').classList.add('bg-blue-600');
+                
+                // Reset selections
+                document.querySelectorAll('.service-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                document.querySelectorAll('.time-slot').forEach(s => {
+                    s.classList.remove('selected');
+                });
+                selectedService = '';
+                selectedDate = '';
+                selectedTime = '';
+                document.getElementById('next-to-step2').disabled = true;
+                document.getElementById('next-to-step3').disabled = true;
+                
+                // Hide message after 10 seconds
+                setTimeout(() => {
+                    bookingMessage.classList.add('hidden');
+                }, 10000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

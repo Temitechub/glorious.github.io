@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Glorious Twins Plumbing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .booking-card {
+            transition: all 0.3s ease;
+        }
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+        .status-new { background-color: #dbeafe; color: #1e40af; }
+        .status-confirmed { background-color: #d1fae5; color: #065f46; }
+        .status-completed { background-color: #e5e7eb; color: #374151; }
+        .status-cancelled { background-color: #fee2e2; color: #991b1b; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button { 
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+            <div class="text-center mb-8">
+                <i class="fas fa-wrench text-blue-600 text-4xl mb-4"></i>
+                <h1 class="text-2xl font-bold text-gray-800">Glorious Twins Admin</h1>
+                <p class="text-gray-600 mt-2">Enter your password to access the dashboard</p>
+            </div>
+            
+            <form id="admin-login" class="space-y-6">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Admin Password</label>
+                    <div class="relative">
+                        <input type="password" id="admin-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                        <button type="button" id="toggle-password" class="absolute right-3 top-3 text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition duration-300">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard
+                </button>
+            </form>
+            
+            <div id="login-error" class="mt-4 p-3 bg-red-100 text-red-700 rounded-lg hidden">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                Incorrect password. Please try again.
+            </div>
+            
+            
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden until login) -->
+    <div id="admin-dashboard" class="hidden bg-gray-50 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-wrench text-blue-600 text-2xl"></i>
+                        <h1 class="text-2xl font-bold text-blue-600">Glorious Twins Admin</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-envelope mr-1"></i>
+                            abioduntoheeb386@gmail.com
+                        </div>
+                        <a href="index.html" class="text-gray-700 hover:text-blue-600 transition duration-300">
+                            <i class="fas fa-home text-xl"></i>
+                        </a>
+                        <button id="logout-btn" class="text-red-600 hover:text-red-700 transition duration-300">
+                            <i class="fas fa-sign-out-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <section class="py-8">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-blue-800">Admin Dashboard</h2>
+                    <div class="flex space-x-4">
+                        <button id="refresh-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            <i class="fas fa-sync-alt mr-2"></i>Refresh
+                        </button>
+                        <button id="export-btn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Bookings</p>
+                                <p id="total-bookings" class="text-2xl font-bold text-gray-800">0</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-calendar-alt text-blue-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">New Requests</p>
+                                <p id="new-bookings" class="text-2xl font-bold text-blue-600">0</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-exclamation-circle text-blue-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Confirmed</p>
+                                <p id="confirmed-bookings" class="text-2xl font-bold text-green-600">0</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-check-circle text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Emergency</p>
+                                <p id="emergency-bookings" class="text-2xl font-bold text-red-600">0</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-exclamation-triangle text-red-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="bg-white rounded-lg shadow-md mb-6">
+                    <div class="flex flex-wrap border-b">
+                        <button class="tab-button px-6 py-3 font-medium text-blue-600 active" data-tab="bookings">
+                            <i class="fas fa-calendar-check mr-2"></i>Bookings
+                        </button>
+                        <button class="tab-button px-6 py-3 font-medium text-gray-600 hover:text-blue-600 transition duration-300" data-tab="contacts">
+                            <i class="fas fa-envelope mr-2"></i>Contact Messages
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Bookings Tab -->
+                <div id="bookings-tab" class="tab-content active">
+                    <!-- Filter Tabs -->
+                    <div class="bg-white rounded-lg shadow-md mb-6">
+                        <div class="flex flex-wrap border-b">
+                            <button class="filter-tab px-6 py-3 font-medium text-blue-600 border-b-2 border-blue-600" data-filter="all">
+                                All Bookings
+                            </button>
+                            <button class="filter-tab px-6 py-3 font-medium text-gray-600 hover:text-blue-600 transition duration-300" data-filter="new">
+                                New
+                            </button>
+                            <button class="filter-tab px-6 py-3 font-medium text-gray-600 hover:text-blue-600 transition duration-300" data-filter="confirmed">
+                                Confirmed
+                            </button>
+                            <button class="filter-tab px-6 py-3 font-medium text-gray-600 hover:text-blue-600 transition duration-300" data-filter="completed">
+                                Completed
+                            </button>
+                            <button class="filter-tab px-6 py-3 font-medium text-gray-600 hover:text-blue-600 transition duration-300" data-filter="cancelled">
+                                Cancelled
+                            </button>
+                            <button class="filter-tab px-6 py-3 font-medium text-gray-600 hover:text-blue-600 transition duration-300" data-filter="emergency">
+                                Emergency
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Bookings List -->
+                    <div id="bookings-container" class="space-y-4">
+                        <!-- Bookings will be dynamically loaded here -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="bookings-empty-state" class="bg-white rounded-lg shadow-md p-12 text-center hidden">
+                        <i class="fas fa-inbox text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold text-gray-700 mb-2">No booking requests found</h3>
+                        <p class="text-gray-500">When customers book services, their requests will appear here.</p>
+                    </div>
+                </div>
+                
+                <!-- Contacts Tab -->
+                <div id="contacts-tab" class="tab-content">
+                    <!-- Contacts List -->
+                    <div id="contacts-container" class="space-y-4">
+                        <!-- Contacts will be dynamically loaded here -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="contacts-empty-state" class="bg-white rounded-lg shadow-md p-12 text-center hidden">
+                        <i class="fas fa-inbox text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold text-gray-700 mb-2">No contact messages found</h3>
+                        <p class="text-gray-500">When customers send messages through the contact form, they will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-blue-800">Booking Details</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="modal-content" class="p-6">
+                <!-- Booking details will be dynamically loaded here -->
+            </div>
+            <div class="p-6 border-t flex justify-end space-x-3">
+                <button id="cancel-booking" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">
+                    <i class="fas fa-times mr-2"></i>Cancel
+                </button>
+                <button id="confirm-booking" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                    <i class="fas fa-check mr-2"></i>Confirm
+                </button>
+                <button id="complete-booking" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                    <i class="fas fa-check-double mr-2"></i>Mark Complete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Details Modal -->
+    <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-blue-800">Contact Message Details</h3>
+                    <button id="close-contact-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="contact-modal-content" class="p-6">
+                <!-- Contact details will be dynamically loaded here -->
+            </div>
+            <div class="p-6 border-t flex justify-end space-x-3">
+                <button id="delete-contact" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">
+                    <i class="fas fa-trash mr-2"></i>Delete
+                </button>
+                <button id="mark-contact-read" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                    <i class="fas fa-check mr-2"></i>Mark as Read
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set your admin password (CHANGE THIS!)
+        const ADMIN_PASSWORD = 'Ayomide12';
+        
+        // Current filter and tab
+        let currentFilter = 'all';
+        let currentTab = 'bookings';
+        let currentBookingId = null;
+        let currentContactId = null;
+        
+        // Toggle password visibility
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('admin-password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Handle login
+        document.getElementById('admin-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('admin-password').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                
+                // Initialize dashboard
+                initializeDashboard();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+                document.getElementById('admin-password').value = '';
+                
+                setTimeout(() => {
+                    document.getElementById('login-error').classList.add('hidden');
+                }, 3000);
+            }
+        });
+        
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                document.getElementById('admin-dashboard').classList.add('hidden');
+                document.getElementById('login-page').classList.remove('hidden');
+                document.getElementById('admin-password').value = '';
+            }
+        });
+        
+        // Initialize dashboard after login
+        function initializeDashboard() {
+            loadBookings();
+            loadContacts();
+            updateStats();
+            
+            // Set up event listeners
+            document.getElementById('refresh-btn').addEventListener('click', function() {
+                loadBookings();
+                loadContacts();
+                updateStats();
+            });
+            
+            document.getElementById('export-btn').addEventListener('click', exportData);
+            
+            document.getElementById('close-modal').addEventListener('click', closeBookingModal);
+            document.getElementById('close-contact-modal').addEventListener('click', closeContactModal);
+            
+            document.getElementById('confirm-booking').addEventListener('click', function() {
+                updateBookingStatus(currentBookingId, 'confirmed');
+            });
+            
+            document.getElementById('complete-booking').addEventListener('click', function() {
+                updateBookingStatus(currentBookingId, 'completed');
+            });
+            
+            document.getElementById('cancel-booking').addEventListener('click', function() {
+                updateBookingStatus(currentBookingId, 'cancelled');
+            });
+            
+            document.getElementById('delete-contact').addEventListener('click', function() {
+                deleteContact(currentContactId);
+            });
+            
+            document.getElementById('mark-contact-read').addEventListener('click', function() {
+                markContactAsRead(currentContactId);
+            });
+            
+            // Tab switching
+            document.querySelectorAll('.tab-button').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Update active tab button
+                    document.querySelectorAll('.tab-button').forEach(t => {
+                        t.classList.remove('active', 'text-blue-600');
+                        t.classList.add('text-gray-600');
+                    });
+                    
+                    this.classList.remove('text-gray-600');
+                    this.classList.add('active', 'text-blue-600');
+                    
+                    // Show corresponding tab content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    document.getElementById(`${tabName}-tab`).classList.add('active');
+                    currentTab = tabName;
+                });
+            });
+            
+            // Filter tabs for bookings
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update active tab
+                    document.querySelectorAll('.filter-tab').forEach(t => {
+                        t.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                        t.classList.add('text-gray-600');
+                    });
+                    
+                    this.classList.remove('text-gray-600');
+                    this.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+                    
+                    // Update filter and reload bookings
+                    currentFilter = this.getAttribute('data-filter');
+                    loadBookings();
+                });
+            });
+        }
+        
+        // Load bookings from localStorage
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+            const container = document.getElementById('bookings-container');
+            const emptyState = document.getElementById('bookings-empty-state');
+            
+            // Filter bookings based on current filter
+            let filteredBookings = bookings;
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'emergency') {
+                    filteredBookings = bookings.filter(booking => booking.emergency === 'yes');
+                } else {
+                    filteredBookings = bookings.filter(booking => booking.status === currentFilter);
+                }
+            }
+            
+            // Sort bookings by timestamp (newest first)
+            filteredBookings.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            if (filteredBookings.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+            
+            // Create booking cards
+            filteredBookings.forEach(booking => {
+                const bookingCard = createBookingCard(booking);
+                container.appendChild(bookingCard);
+            });
+        }
+        
+        // Load contacts from localStorage
+        function loadContacts() {
+            const contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+            const container = document.getElementById('contacts-container');
+            const emptyState = document.getElementById('contacts-empty-state');
+            
+            // Sort contacts by timestamp (newest first)
+            contacts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            if (contacts.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+            
+            // Create contact cards
+            contacts.forEach(contact => {
+                const contactCard = createContactCard(contact);
+                container.appendChild(contactCard);
+            });
+        }
+        
+        // Create a booking card element
+        function createBookingCard(booking) {
+            const card = document.createElement('div');
+            card.className = 'booking-card bg-white rounded-lg shadow-md p-6';
+            
+            // Format date
+            const bookingDate = new Date(booking.date);
+            const formattedDate = bookingDate.toLocaleDateString('en-US', { 
+                weekday: 'short', 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+            
+            // Format timestamp
+            const timestamp = new Date(booking.timestamp);
+            const formattedTimestamp = timestamp.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Determine status
+            const status = booking.status || 'new';
+            let statusClass = 'status-new';
+            let statusText = 'New';
+            
+            if (status === 'confirmed') {
+                statusClass = 'status-confirmed';
+                statusText = 'Confirmed';
+            } else if (status === 'completed') {
+                statusClass = 'status-completed';
+                statusText = 'Completed';
+            } else if (status === 'cancelled') {
+                statusClass = 'status-cancelled';
+                statusText = 'Cancelled';
+            }
+            
+            // Emergency badge
+            const emergencyBadge = booking.emergency === 'yes' ? 
+                '<span class="ml-2 status-badge bg-red-100 text-red-800">Emergency</span>' : '';
+            
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div class="mb-4 md:mb-0">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold mr-2">${booking.firstName} ${booking.lastName}</h3>
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                            ${emergencyBadge}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600">
+                            <div><i class="fas fa-calendar-alt mr-1"></i> ${formattedDate} at ${booking.time}</div>
+                            <div><i class="fas fa-phone-alt mr-1"></i> ${booking.phone}</div>
+                            <div><i class="fas fa-envelope mr-1"></i> ${booking.email}</div>
+                            <div><i class="fas fa-wrench mr-1"></i> ${formatServiceName(booking.service)}</div>
+                        </div>
+                        <div class="mt-2 text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i> Requested: ${formattedTimestamp}
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="view-booking bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300" data-id="${booking.id}">
+                            <i class="fas fa-eye mr-1"></i> View
+                        </button>
+                        ${status === 'new' ? `
+                            <button class="confirm-booking bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300" data-id="${booking.id}">
+                                <i class="fas fa-check mr-1"></i> Confirm
+                            </button>
+                        ` : ''}
+                        ${status === 'confirmed' ? `
+                            <button class="complete-booking bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300" data-id="${booking.id}">
+                                <i class="fas fa-check-double mr-1"></i> Complete
+                            </button>
+                        ` : ''}
+                        ${status !== 'completed' && status !== 'cancelled' ? `
+                            <button class="cancel-booking bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300" data-id="${booking.id}">
+                                <i class="fas fa-times mr-1"></i> Cancel
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners
+            card.querySelector('.view-booking').addEventListener('click', function() {
+                showBookingDetails(booking.id);
+            });
+            
+            if (status === 'new') {
+                card.querySelector('.confirm-booking').addEventListener('click', function() {
+                    updateBookingStatus(booking.id, 'confirmed');
+                });
+            }
+            
+            if (status === 'confirmed') {
+                card.querySelector('.complete-booking').addEventListener('click', function() {
+                    updateBookingStatus(booking.id, 'completed');
+                });
+            }
+            
+            if (status !== 'completed' && status !== 'cancelled') {
+                card.querySelector('.cancel-booking').addEventListener('click', function() {
+                    updateBookingStatus(booking.id, 'cancelled');
+                });
+            }
+            
+            return card;
+        }
+        
+        // Create a contact card element
+        function createContactCard(contact) {
+            const card = document.createElement('div');
+            card.className = 'booking-card bg-white rounded-lg shadow-md p-6';
+            
+            // Format timestamp
+            const timestamp = new Date(contact.timestamp);
+            const formattedTimestamp = timestamp.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Determine if read
+            const isRead = contact.read || false;
+            const readBadge = isRead ? 
+                '<span class="ml-2 status-badge bg-gray-100 text-gray-800">Read</span>' : 
+                '<span class="ml-2 status-badge bg-blue-100 text-blue-800">New</span>';
+            
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div class="mb-4 md:mb-0">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-bold mr-2">${contact.name}</h3>
+                            ${readBadge}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600">
+                            <div><i class="fas fa-envelope mr-1"></i> ${contact.email}</div>
+                            <div><i class="fas fa-phone-alt mr-1"></i> ${contact.phone}</div>
+                            <div><i class="fas fa-wrench mr-1"></i> ${formatServiceName(contact.service)}</div>
+                        </div>
+                        <div class="mt-2 text-sm text-gray-500">
+                            <i class="fas fa-clock mr-1"></i> Sent: ${formattedTimestamp}
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="view-contact bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300" data-id="${contact.id}">
+                            <i class="fas fa-eye mr-1"></i> View
+                        </button>
+                        ${!isRead ? `
+                            <button class="mark-read bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300" data-id="${contact.id}">
+                                <i class="fas fa-check mr-1"></i> Mark Read
+                            </button>
+                        ` : ''}
+                        <button class="delete-contact bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300" data-id="${contact.id}">
+                            <i class="fas fa-trash mr-1"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners
+            card.querySelector('.view-contact').addEventListener('click', function() {
+                showContactDetails(contact.id);
+            });
+            
+            if (!isRead) {
+                card.querySelector('.mark-read').addEventListener('click', function() {
+                    markContactAsRead(contact.id);
+                });
+            }
+            
+            card.querySelector('.delete-contact').addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete this contact message?')) {
+                    deleteContact(contact.id);
+                }
+            });
+            
+            return card;
+        }
+        
+        // Format service name for display
+        function formatServiceName(service) {
+            if (!service) return 'Not specified';
+            return service.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        }
+        
+        // Show booking details in modal
+        function showBookingDetails(bookingId) {
+            const bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+            const booking = bookings.find(b => b.id === bookingId);
+            
+            if (!booking) return;
+            
+            currentBookingId = bookingId;
+            
+            // Format date
+            const bookingDate = new Date(booking.date);
+            const formattedDate = bookingDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            // Format timestamp
+            const timestamp = new Date(booking.timestamp);
+            const formattedTimestamp = timestamp.toLocaleDateString('en-US', { 
+                weekday: 'long',
+                month: 'long', 
+                day: 'numeric', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Determine status
+            const status = booking.status || 'new';
+            
+            // Show/hide action buttons based on status
+            document.getElementById('confirm-booking').style.display = status === 'new' ? 'inline-flex' : 'none';
+            document.getElementById('complete-booking').style.display = status === 'confirmed' ? 'inline-flex' : 'none';
+            document.getElementById('cancel-booking').style.display = (status !== 'completed' && status !== 'cancelled') ? 'inline-flex' : 'none';
+            
+            // Populate modal content
+            document.getElementById('modal-content').innerHTML = `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Customer Name</h4>
+                            <p class="font-medium">${booking.firstName} ${booking.lastName}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Email</h4>
+                            <p class="font-medium">${booking.email}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Phone</h4>
+                            <p class="font-medium">${booking.phone}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Service</h4>
+                            <p class="font-medium">${formatServiceName(booking.service)}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Date</h4>
+                            <p class="font-medium">${formattedDate}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Time</h4>
+                            <p class="font-medium">${booking.time}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Emergency</h4>
+                            <p class="font-medium">${booking.emergency === 'yes' ? 'Yes' : 'No'}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Status</h4>
+                            <p class="font-medium">${status.charAt(0).toUpperCase() + status.slice(1)}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-500 mb-1">Service Address</h4>
+                        <p class="font-medium">${booking.address}</p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-500 mb-1">Description</h4>
+                        <p class="font-medium">${booking.description || 'No description provided'}</p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-500 mb-1">Requested On</h4>
+                        <p class="font-medium">${formattedTimestamp}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Show modal
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+        
+        // Show contact details in modal
+        function showContactDetails(contactId) {
+            const contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+            const contact = contacts.find(c => c.id === contactId);
+            
+            if (!contact) return;
+            
+            currentContactId = contactId;
+            
+            // Format timestamp
+            const timestamp = new Date(contact.timestamp);
+            const formattedTimestamp = timestamp.toLocaleDateString('en-US', { 
+                weekday: 'long',
+                month: 'long', 
+                day: 'numeric', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Determine if read
+            const isRead = contact.read || false;
+            
+            // Show/hide action buttons based on read status
+            document.getElementById('mark-contact-read').style.display = isRead ? 'none' : 'inline-flex';
+            
+            // Populate modal content
+            document.getElementById('contact-modal-content').innerHTML = `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Name</h4>
+                            <p class="font-medium">${contact.name}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Email</h4>
+                            <p class="font-medium">${contact.email}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Phone</h4>
+                            <p class="font-medium">${contact.phone}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Service Interest</h4>
+                            <p class="font-medium">${formatServiceName(contact.service)}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500 mb-1">Status</h4>
+                            <p class="font-medium">${isRead ? 'Read' : 'New'}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-500 mb-1">Message</h4>
+                        <p class="font-medium">${contact.message}</p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-500 mb-1">Sent On</h4>
+                        <p class="font-medium">${formattedTimestamp}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Show modal
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+        
+        // Close booking modal
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            currentBookingId = null;
+        }
+        
+        // Close contact modal
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+            currentContactId = null;
+        }
+        
+        // Update booking status
+        function updateBookingStatus(bookingId, newStatus) {
+            let bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+            const bookingIndex = bookings.findIndex(b => b.id === bookingId);
+            
+            if (bookingIndex === -1) return;
+            
+            // Update status
+            bookings[bookingIndex].status = newStatus;
+            
+            // Save back to localStorage
+            localStorage.setItem('plumbingBookings', JSON.stringify(bookings));
+            
+            // Close modal if open
+            closeBookingModal();
+            
+            // Reload bookings
+            loadBookings();
+            updateStats();
+            
+            // Show success message
+            showNotification(`Booking status updated to ${newStatus}`, 'success');
+        }
+        
+        // Mark contact as read
+        function markContactAsRead(contactId) {
+            let contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+            const contactIndex = contacts.findIndex(c => c.id === contactId);
+            
+            if (contactIndex === -1) return;
+            
+            // Update read status
+            contacts[contactIndex].read = true;
+            
+            // Save back to localStorage
+            localStorage.setItem('plumbingContacts', JSON.stringify(contacts));
+            
+            // Close modal if open
+            closeContactModal();
+            
+            // Reload contacts
+            loadContacts();
+            
+            // Show success message
+            showNotification('Contact marked as read', 'success');
+        }
+        
+        // Delete contact
+        function deleteContact(contactId) {
+            let contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+            
+            // Filter out the contact to delete
+            contacts = contacts.filter(c => c.id !== contactId);
+            
+            // Save back to localStorage
+            localStorage.setItem('plumbingContacts', JSON.stringify(contacts));
+            
+            // Close modal if open
+            closeContactModal();
+            
+            // Reload contacts
+            loadContacts();
+            
+            // Show success message
+            showNotification('Contact message deleted', 'success');
+        }
+        
+        // Update statistics
+        function updateStats() {
+            const bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+            
+            const totalBookings = bookings.length;
+            const newBookings = bookings.filter(b => (b.status || 'new') === 'new').length;
+            const confirmedBookings = bookings.filter(b => b.status === 'confirmed').length;
+            const emergencyBookings = bookings.filter(b => b.emergency === 'yes').length;
+            
+            document.getElementById('total-bookings').textContent = totalBookings;
+            document.getElementById('new-bookings').textContent = newBookings;
+            document.getElementById('confirmed-bookings').textContent = confirmedBookings;
+            document.getElementById('emergency-bookings').textContent = emergencyBookings;
+        }
+        
+        // Export data as CSV
+        function exportData() {
+            if (currentTab === 'bookings') {
+                exportBookings();
+            } else {
+                exportContacts();
+            }
+        }
+        
+        // Export bookings as CSV
+        function exportBookings() {
+            const bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+            
+            if (bookings.length === 0) {
+                showNotification('No bookings to export', 'error');
+                return;
+            }
+            
+            // Create CSV content
+            let csvContent = "ID,Name,Email,Phone,Service,Date,Time,Address,Description,Emergency,Status,Requested On\n";
+            
+            bookings.forEach(booking => {
+                const timestamp = new Date(booking.timestamp);
+                const formattedTimestamp = timestamp.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                csvContent += `${booking.id},"${booking.firstName} ${booking.lastName}",${booking.email},${booking.phone},"${formatServiceName(booking.service)}",${booking.date},${booking.time},"${booking.address}","${booking.description || ''}",${booking.emergency},${booking.status || 'new'},"${formattedTimestamp}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `plumbing-bookings-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Bookings exported successfully', 'success');
+        }
+        
+        // Export contacts as CSV
+        function exportContacts() {
+            const contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+            
+            if (contacts.length === 0) {
+                showNotification('No contacts to export', 'error');
+                return;
+            }
+            
+            // Create CSV content
+            let csvContent = "ID,Name,Email,Phone,Service,Message,Read,Sent On\n";
+            
+            contacts.forEach(contact => {
+                const timestamp = new Date(contact.timestamp);
+                const formattedTimestamp = timestamp.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                csvContent += `${contact.id},"${contact.name}",${contact.email},${contact.phone},"${formatServiceName(contact.service)}","${contact.message}",${contact.read || false},"${formattedTimestamp}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `plumbing-contacts-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Contacts exported successfully', 'success');
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+        
+        // Generate unique ID for new bookings
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+        
+        // Add ID to existing bookings without ID
+        function ensureBookingIds() {
+            let bookings = JSON.parse(localStorage.getItem('plumbingBookings') || '[]');
+            let updated = false;
+            
+            bookings.forEach(booking => {
+                if (!booking.id) {
+                    booking.id = generateId();
+                    updated = true;
+                }
+            });
+            
+            if (updated) {
+                localStorage.setItem('plumbingBookings', JSON.stringify(bookings));
+            }
+        }
+        
+        // Add ID to existing contacts without ID
+        function ensureContactIds() {
+            let contacts = JSON.parse(localStorage.getItem('plumbingContacts') || '[]');
+            let updated = false;
+            
+            contacts.forEach(contact => {
+                if (!contact.id) {
+                    contact.id = generateId();
+                    updated = true;
+                }
+            });
+            
+            if (updated) {
+                localStorage.setItem('plumbingContacts', JSON.stringify(contacts));
+            }
+        }
+        
+        // Initialize IDs
+        ensureBookingIds();
+        ensureContactIds();
+    </script>
+</body>
+</html>
